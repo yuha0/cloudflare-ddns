@@ -1,5 +1,4 @@
 import os
-import requests
 import logging
 
 LOG_LEVELS = {
@@ -31,8 +30,8 @@ def on_start_leading(cf_client, subdomains, interval):
     while True:
         try:
             cf_client.reconcile_all(subdomains)
-        except requests.RequestException:
-            logging.exception("Request failed")
+        except Exception:
+            logging.exception("Reconciliation failed")
         time.sleep(interval)
 
 
