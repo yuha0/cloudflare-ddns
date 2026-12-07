@@ -185,7 +185,8 @@ class CloudflareClient:
             subdomains = [""]
         logging.info("Start record reconciliation")
         for l in self.expired_ts:
-            IP_STATUS.remove(list(l))
+            IP_STATUS.remove(*l)
+        self.expired_ts.clear()
 
         self.refresh_ips()
 
